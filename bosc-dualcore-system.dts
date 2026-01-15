@@ -8,7 +8,7 @@
 
     chosen {
         stdout-path = "/soc/serial0@310b0000";
-        bootargs = "earlycon console=ttyS0,460800n8 debug ignore_loglevel nvme_core.default_ps_max_latency_us=0";
+        bootargs = "earlycon console=ttyS0,460800n8 debug ignore_loglevel nvme_core.default_ps_max_latency_us=0 rdinit=/sbin/init";
     };
 
     ddr: memory@80000000 {
@@ -339,56 +339,56 @@
         //     };
         // };
 
-        // axi_dma: dma@41e00000 {
-        //     compatible = "xlnx,axi-dma-1.00.a";
-        //     reg = <0x0 0x41e00000 0x0 0x10000>;
-        //     #dma-cells = <1>;
-        //     interrupt-parent = <&PLIC>;
-        //     interrupts = <0x3 0x4>;
-        //     interrupt-names = "mm2s_introut", "s2mm_introut";
-        //     xlnx,addrwidth = <32>;
-            
-        //     dma-channel@41e00000 {
-        //         compatible = "xlnx,axi-dma-mm2s-channel";
-        //         interrupts = <0x3>;
-        //         xlnx,datawidth = <32>;
-        //         xlnx,device-id = <0>;
-        //     };
-            
-        //     dma-channel@41e00030 {
-        //         compatible = "xlnx,axi-dma-s2mm-channel";
-        //         interrupts = <0x4>;
-        //         xlnx,datawidth = <32>;
-        //         xlnx,device-id = <1>;
-        //     };
-        // };
+        axi_dma: dma@41e00000 {
+            compatible = "xlnx,axi-dma-1.00.a";
+            reg = <0x0 0x41e00000 0x0 0x10000>;
+            #dma-cells = <1>;
+            interrupt-parent = <&PLIC>;
+            interrupts = <0x3 0x4>;
+            interrupt-names = "mm2s_introut", "s2mm_introut";
+            xlnx,addrwidth = <32>;
+ 
+            dma-channel@41e00000 {
+                compatible = "xlnx,axi-dma-mm2s-channel";
+                interrupts = <0x3>;
+                xlnx,datawidth = <32>;
+                xlnx,device-id = <0>;
+            };
+ 
+            dma-channel@41e00030 {
+                compatible = "xlnx,axi-dma-s2mm-channel";
+                interrupts = <0x4>;
+                xlnx,datawidth = <32>;
+                xlnx,device-id = <1>;
+            };
+        };
 
-        // axi_ethernet: ethernet@40c00000 {
-        //     compatible = "xlnx,axi-ethernet-1.00.a";
-        //     reg = <0x0 0x40c00000 0x0 0x40000>, <0x0 0x41e00000 0x0 0x10000>;
-        //     interrupt-parent = <&PLIC>;
-        //     interrupts = <0x3 0x4 0x1>; // TX DMA, RX DMA, and optionally Ethernet core
-        //     clock-names = "s_axi_lite_clk", "axis_clk", "ref_clk", "mgt_clk";
-        //     clocks = <&axi_clk>, <&axi_clk>, <&ref_clk>, <&gtx_clk>;
-        //     phy-mode = "rgmii";
-        //     phy-handle = <&phy1>;
-        //     xlnx,rxmem = <0x1000>;
-        //     xlnx,txcsum = <0x0>;
-        //     xlnx,rxcsum = <0x0>;
-        //     local-mac-address = [00 0a 35 00 01 22];
-        //     status = "okay";
+        axi_ethernet: ethernet@40c00000 {
+            compatible = "xlnx,axi-ethernet-1.00.a";
+            reg = <0x0 0x40c00000 0x0 0x40000>, <0x0 0x41e00000 0x0 0x10000>;
+            interrupt-parent = <&PLIC>;
+            interrupts = <0x3 0x4 0x1>; // TX DMA, RX DMA, and optionally Ethernet core
+            clock-names = "s_axi_lite_clk", "axis_clk", "ref_clk", "mgt_clk";
+            clocks = <&axi_clk>, <&axi_clk>, <&ref_clk>, <&gtx_clk>;
+            phy-mode = "rgmii";
+            phy-handle = <&phy1>;
+            xlnx,rxmem = <0x1000>;
+            xlnx,txcsum = <0x0>;
+            xlnx,rxcsum = <0x0>;
+            local-mac-address = [00 0a 35 00 01 22];
+            status = "okay";
 
-        //     mdio {
-        //         #address-cells = <1>;
-        //         #size-cells = <0>;
-                
-        //         phy1: ethernet-phy@7 {
-        //             compatible = "marvell,88e1116r";
-        //             device_type = "ethernet-phy";
-        //             reg = <7>;
-        //         };
-        //     };
-        // };
+            mdio {
+                #address-cells = <1>;
+                #size-cells = <0>;
+     
+                phy1: ethernet-phy@7 {
+                    compatible = "marvell,88e1116r";
+                    device_type = "ethernet-phy";
+                    reg = <7>;
+                };
+            };
+        };
     };
 
     pmu {
