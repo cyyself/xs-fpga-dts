@@ -337,6 +337,8 @@
             interrupts = <0x3 0x4>;
             interrupt-names = "mm2s_introut", "s2mm_introut";
             xlnx,addrwidth = <32>;
+            clocks = <&axi_clk>;
+            clock-names = "s_axi_lite_aclk";
  
             dma-channel@41e00000 {
                 compatible = "xlnx,axi-dma-mm2s-channel";
