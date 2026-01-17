@@ -333,6 +333,7 @@
             compatible = "xlnx,axi-dma-1.00.a";
             reg = <0x0 0x41e00000 0x0 0x10000>;
             #dma-cells = <1>;
+            dma-ranges = <0x0 0x80000000 0x0 0x80000000 0x80000000>;
             interrupt-parent = <&PLIC>;
             interrupts = <0x3 0x4>;
             interrupt-names = "mm2s_introut", "s2mm_introut";
@@ -357,9 +358,9 @@
 
         axi_ethernet: ethernet@40c00000 {
             compatible = "xlnx,axi-ethernet-1.00.a";
-            reg = <0x0 0x40c00000 0x0 0x40000>, <0x0 0x41e00000 0x0 0x10000>;
+            reg = <0x0 0x40c00000 0x0 0x40000>;
             interrupt-parent = <&PLIC>;
-            interrupts = <0x3 0x4 0x1>; // TX DMA, RX DMA, and optionally Ethernet core
+            interrupts = <0x1>; // Ethernet core
             clock-names = "s_axi_lite_clk", "axis_clk", "ref_clk", "mgt_clk";
             clocks = <&axi_clk>, <&axi_clk>, <&ref_clk>, <&gtx_clk>;
             phy-mode = "rgmii";
@@ -369,6 +370,9 @@
             xlnx,rxcsum = <0x0>;
             local-mac-address = [00 0a 35 00 01 22];
             status = "okay";
+            axistream-connected = <&axi_dma>;
+            dmas = <&axi_dma 0 &axi_dma 1>;
+            dma-names = "tx_chan0", "rx_chan0";
 
             mdio {
                 #address-cells = <1>;
