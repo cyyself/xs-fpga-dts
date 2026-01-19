@@ -45,37 +45,16 @@
         #size-cells = <0>;
         timebase-frequency = <1000000>;//1MHz
         cpu0: cpu@0 {
-            reg = <0>;
-            status = "okay";
+            compatible = "riscv";
             device_type = "cpu";
-
-            clock-frequency = <50000000>;//50MHz
-            next-level-cache = <&ddr>;
-
-            // Nanhu
-            d-cache-block-size = <64>;
-            d-cache-sets = <64>;
-            d-cache-size = <16384>;
-            d-tlb-sets = <1>;
-            d-tlb-size = <32>;
-            i-cache-block-size = <64>;
-            i-cache-sets = <64>;
-            i-cache-size = <16384>;
-            i-tlb-sets = <1>;
-            i-tlb-size = <32>;
-            riscv,pmpregions = <16>;
-            riscv,pmpgranularity = <4096>;
-            riscv,isa-base = "rv64i";
             mmu-type = "riscv,sv48";
-            tlb-split;
-
-            // NH5 test
-            compatible = "bosc,nanhu-v5", "riscv";
+            reg = <0>;
+            riscv,cbom-block-size = <64>;
+            riscv,cbop-block-size = <64>;
+            riscv,cboz-block-size = <64>;
             riscv,isa = "rv64imafdcvh";
-            // riscv,isa-extensions = "i", "m", "a", "f", "d", "c", "v", "h";
-
-            // riscv,isa = "rv64imafdcvh_zba_zbb_zbc_zbkb_zbkc_zbkx_zbs_zcb_zfa_zfh_zfhmin_zic64b_zicbom_zicbop_zicboz_ziccamoa_zicntr_zicond_zicsr_zifencei_zihintntl_zihintpause_zihpm_zkn_zknd_zkne_zknh_zksed_zksh_zkt_zvbb_zvfh_zvfhmin_zvkt_zvl128b_zvl32b_zvl64b";
-            riscv,isa-extensions = "i", "m", "a", "f", "d", "c", "v", "h", "zicntr", "zicond", "zicsr", "zifencei", "zihintntl", "zihintpause", "zihpm", "za64rs", "zfa", "zfh", "zfhmin", "zba", "zbb", "zbc", "zbkb", "zbkc", "zbkx", "zbs";
+            riscv,isa-base = "rv64i";
+            riscv,isa-extensions = "i", "m", "a", "f", "d", "c", "v", "h", "sha", "sscofpmf", "sstc", "supm", "svpbmt", "svinval", "zawrs", "zba", "zbb", "zbs", "zcb", "zcmop", "zfa", "zfhmin", "zicbop", "zicbom", "zicboz", "zicntr", "zicond", "zicsr", "zifencei", "zihpm", "zihintpause", "zihintntl", "zimop", "zkt", "zvbb", "zvfhmin", "zvkt";
 
             cpu0_intc: interrupt-controller {
                 #address-cells = <0>;
@@ -86,37 +65,16 @@
         };
 
         cpu1: cpu@1 {
-            reg = <1>;
-            status = "okay";
+            compatible = "riscv";
             device_type = "cpu";
-
-            clock-frequency = <50000000>;//50MHz
-            next-level-cache = <&ddr>;
-
-            // Nanhu
-            d-cache-block-size = <64>;
-            d-cache-sets = <64>;
-            d-cache-size = <16384>;
-            d-tlb-sets = <1>;
-            d-tlb-size = <32>;
-            i-cache-block-size = <64>;
-            i-cache-sets = <64>;
-            i-cache-size = <16384>;
-            i-tlb-sets = <1>;
-            i-tlb-size = <32>;
-            riscv,pmpregions = <16>;
-            riscv,pmpgranularity = <4096>;
-            riscv,isa-base = "rv64i";
             mmu-type = "riscv,sv48";
-            tlb-split;
-
-            // NH5 test
-            compatible = "bosc,nanhu-v5", "riscv";
+            reg = <1>;
+            riscv,cbom-block-size = <64>;
+            riscv,cbop-block-size = <64>;
+            riscv,cboz-block-size = <64>;
             riscv,isa = "rv64imafdcvh";
-            // riscv,isa-extensions = "i", "m", "a", "f", "d", "c", "v", "h";
-
-            // riscv,isa = "rv64imafdcvh_zba_zbb_zbc_zbkb_zbkc_zbkx_zbs_zcb_zfa_zfh_zfhmin_zic64b_zicbom_zicbop_zicboz_ziccamoa_zicntr_zicond_zicsr_zifencei_zihintntl_zihintpause_zihpm_zkn_zknd_zkne_zknh_zksed_zksh_zkt_zvbb_zvfh_zvfhmin_zvkt_zvl128b_zvl32b_zvl64b";
-            riscv,isa-extensions = "i", "m", "a", "f", "d", "c", "v", "h", "zicntr", "zicond", "zicsr", "zifencei", "zihintntl", "zihintpause", "zihpm", "za64rs", "zfa", "zfh", "zfhmin", "zba", "zbb", "zbc", "zbkb", "zbkc", "zbkx", "zbs";
+            riscv,isa-base = "rv64i";
+            riscv,isa-extensions = "i", "m", "a", "f", "d", "c", "v", "h", "sha", "sscofpmf", "sstc", "supm", "svpbmt", "svinval", "zawrs", "zba", "zbb", "zbs", "zcb", "zcmop", "zfa", "zfhmin", "zicbop", "zicbom", "zicboz", "zicntr", "zicond", "zicsr", "zifencei", "zihpm", "zihintpause", "zihintntl", "zimop", "zkt", "zvbb", "zvfhmin", "zvkt";
 
             cpu1_intc: interrupt-controller {
                 #address-cells = <0>;
