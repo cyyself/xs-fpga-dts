@@ -49,12 +49,9 @@
             device_type = "cpu";
             mmu-type = "riscv,sv48";
             reg = <0>;
-            riscv,cbom-block-size = <64>;
-            riscv,cbop-block-size = <64>;
-            riscv,cboz-block-size = <64>;
             riscv,isa = "rv64imafdcvh";
             riscv,isa-base = "rv64i";
-            riscv,isa-extensions = "i", "m", "a", "f", "d", "c", "v", "h", "sha", "sscofpmf", "sstc", "supm", "svpbmt", "svinval", "zawrs", "zba", "zbb", "zbs", "zcb", "zcmop", "zfa", "zfhmin", "zicbop", "zicbom", "zicboz", "zicntr", "zicond", "zicsr", "zifencei", "zihpm", "zihintpause", "zihintntl", "zimop", "zkt", "zvbb", "zvfhmin", "zvkt";
+            riscv,isa-extensions = "i", "m", "a", "f", "d", "c", "v", "h", "sha", "sscofpmf", "sstc", "supm", "svpbmt", "svinval", "zawrs", "zba", "zbb", "zbs", "zcb", "zcmop", "zfa", "zfhmin", "zicntr", "zicond", "zicsr", "zifencei", "zihpm", "zihintpause", "zihintntl", "zimop", "zkt", "zvbb", "zvfhmin", "zvkt";
 
             cpu0_intc: interrupt-controller {
                 #address-cells = <0>;
@@ -69,12 +66,9 @@
             device_type = "cpu";
             mmu-type = "riscv,sv48";
             reg = <1>;
-            riscv,cbom-block-size = <64>;
-            riscv,cbop-block-size = <64>;
-            riscv,cboz-block-size = <64>;
             riscv,isa = "rv64imafdcvh";
             riscv,isa-base = "rv64i";
-            riscv,isa-extensions = "i", "m", "a", "f", "d", "c", "v", "h", "sha", "sscofpmf", "sstc", "supm", "svpbmt", "svinval", "zawrs", "zba", "zbb", "zbs", "zcb", "zcmop", "zfa", "zfhmin", "zicbop", "zicbom", "zicboz", "zicntr", "zicond", "zicsr", "zifencei", "zihpm", "zihintpause", "zihintntl", "zimop", "zkt", "zvbb", "zvfhmin", "zvkt";
+            riscv,isa-extensions = "i", "m", "a", "f", "d", "c", "v", "h", "sha", "sscofpmf", "sstc", "supm", "svpbmt", "svinval", "zawrs", "zba", "zbb", "zbs", "zcb", "zcmop", "zfa", "zfhmin", "zicntr", "zicond", "zicsr", "zifencei", "zihpm", "zihintpause", "zihintntl", "zimop", "zkt", "zvbb", "zvfhmin", "zvkt";
 
             cpu1_intc: interrupt-controller {
                 #address-cells = <0>;
