@@ -1,6 +1,6 @@
 DTC := dtc
 
-all: bosc-dualcore-system.dtb
+all: bosc-dualcore-system.dtb bosc-dualcore-system-pcie.dtb
 
-%.dtb: %.dts
+%.dtb: %.dts bosc-dualcore-system.dtsi
 	$(DTC) $(DTC_FLAGS) -o $@ $<

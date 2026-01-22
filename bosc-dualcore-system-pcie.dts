@@ -1,0 +1,7 @@
+/dts-v1/;
+
+/include/ "bosc-dualcore-system.dtsi"
+
+&pcie_0 {
+    status = "okay";
+};
