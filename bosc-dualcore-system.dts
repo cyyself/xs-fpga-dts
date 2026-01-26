@@ -6,10 +6,6 @@
     status = "okay";
 };
 
-&axi_dma {
-    status = "okay";
-};
-
 &axi_ethernet {
     status = "okay";
 };

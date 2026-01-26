@@ -171,52 +171,22 @@
             };
         };
 
-
-        axi_dma: dma@41e00000 {
-            compatible = "xlnx,axi-dma-1.00.a";
-            reg = <0x0 0x41e00000 0x0 0x10000>;
-            #dma-cells = <1>;
-            dma-ranges = <0x0 0x80000000 0x0 0x80000000 0x80000000>;
-            interrupt-parent = <&PLIC>;
-            interrupts = <0x3 0x4>;
-            interrupt-names = "mm2s_introut", "s2mm_introut";
-            xlnx,addrwidth = <32>;
-            clocks = <&axi_clk>;
-            clock-names = "s_axi_lite_aclk";
-            status = "disabled";
- 
-            dma-channel@41e00000 {
-                compatible = "xlnx,axi-dma-mm2s-channel";
-                interrupts = <0x3>;
-                xlnx,datawidth = <32>;
-                xlnx,device-id = <0>;
-            };
- 
-            dma-channel@41e00030 {
-                compatible = "xlnx,axi-dma-s2mm-channel";
-                interrupts = <0x4>;
-                xlnx,datawidth = <32>;
-                xlnx,device-id = <1>;
-            };
-        };
-
         axi_ethernet: ethernet@40c00000 {
             compatible = "xlnx,axi-ethernet-1.00.a";
-            reg = <0x0 0x40c00000 0x0 0x40000>;
+            reg = <0x0 0x40c00000 0x0 0x40000>, <0x0 0x41e00000 0x0 0x10000>;
             interrupt-parent = <&PLIC>;
-            interrupts = <0x1>; // Ethernet core
+            interrupts = <0x3 0x4 0x1>; // mm2s, s2mm, mac_irq
+            // Don't trust kernel's dt-binding, read the kernel code
+            // Linux v6.19 Validated
             clock-names = "s_axi_lite_clk", "axis_clk", "ref_clk", "mgt_clk";
             clocks = <&axi_clk>, <&axi_clk>, <&ref_clk>, <&gtx_clk>;
-            phy-mode = "rgmii";
+            phy-mode = "rgmii-rxid";
             phy-handle = <&phy1>;
             xlnx,rxmem = <0x1000>;
             xlnx,txcsum = <0x0>;
             xlnx,rxcsum = <0x0>;
             local-mac-address = [00 0a 35 00 01 22];
             status = "disabled";
-            axistream-connected = <&axi_dma>;
-            dmas = <&axi_dma 0 &axi_dma 1>;
-            dma-names = "tx_chan0", "rx_chan0";
 
             mdio {
                 #address-cells = <1>;
